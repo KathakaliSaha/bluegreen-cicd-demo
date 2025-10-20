@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: py-app-green
+  labels:
+    app: py-app
+    version: green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: py-app
+      version: green
+  template:
+    metadata:
+      labels:
+        app: py-app
+        version: green
+    spec:
+      containers:
+      - name: py-app
+        image: kathakali1607/py-cicd-demo:{{TAG}}
+        env:
+        - name: APP_VERSION
+          value: "green-{{TAG}}"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 2
+          periodSeconds: 3
